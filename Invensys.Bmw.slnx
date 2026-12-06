@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Invensys.Bmw.Domain/Invensys.Bmw.Domain.csproj" />
+    <Project Path="src/Invensys.Bmw.Contracts/Invensys.Bmw.Contracts.csproj" />
+    <Project Path="src/Invensys.Bmw.Application/Invensys.Bmw.Application.csproj" />
+    <Project Path="src/Invensys.Bmw.Protocol.Hsfz/Invensys.Bmw.Protocol.Hsfz.csproj" />
+    <Project Path="src/Invensys.Bmw.Protocol.Uds/Invensys.Bmw.Protocol.Uds.csproj" />
+    <Project Path="src/Invensys.Bmw.Diagnostics/Invensys.Bmw.Diagnostics.csproj" />
+    <Project Path="src/Invensys.Bmw.Coding/Invensys.Bmw.Coding.csproj" />
+    <Project Path="src/Invensys.Bmw.Infrastructure/Invensys.Bmw.Infrastructure.csproj" />
+    <Project Path="src/Invensys.Bmw.Host/Invensys.Bmw.Host.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/EcuSimulator/EcuSimulator.csproj" />
+    <Project Path="tools/ProtocolCaptureAnalyzer/ProtocolCaptureAnalyzer.csproj" />
+    <Project Path="tools/ReferenceDataImporter/ReferenceDataImporter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Protocol.UnitTests/Protocol.UnitTests.csproj" />
+    <Project Path="tests/Diagnostics.UnitTests/Diagnostics.UnitTests.csproj" />
+    <Project Path="tests/Coding.UnitTests/Coding.UnitTests.csproj" />
+    <Project Path="tests/Application.UnitTests/Application.UnitTests.csproj" />
+    <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
+    <Project Path="tests/FunctionalTests/FunctionalTests.csproj" />
+    <Project Path="tests/VehicleIntegrationTests/VehicleIntegrationTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,94 @@
+@use "invensys-ng/src/lib/themes/theme.scss" as invensys-theme;
+@include invensys-theme.define-theme();
+
+.light {
+  color-scheme: light;
+  --color-primary: #175ba8;
+  --color-secondary: #384b62;
+  --color-tertiary: #596f87;
+  --color-success: #10714c;
+  --color-info: #176982;
+  --color-warning: #8b5207;
+  --color-danger: #aa293b;
+  --color-contrast: #101b29;
+  --color-contrast-inverse: #ffffff;
+  --color-text-primary: #17283d;
+  --color-text-contrast: #ffffff;
+  --color-text-secondary: #3f526b;
+  --color-text-tertiary: #546981;
+  --color-text-disabled: #5b6f85;
+  --color-component-background: #ffffff;
+  --color-component-background-secondary: #f7f9fc;
+  --color-component-background-solid: #11253e;
+  --color-border: #cbd5e2;
+  --color-disabled-background: #eef2f7;
+  --color-disabled-border: #d8e0eb;
+  --surface-ground: #edf2f8;
+  --surface-elevated: #ffffff;
+  --surface-section: #f7f9fc;
+  --surface-card: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-border: #d4deea;
+  --surface-hover: #eaf2fc;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-primary: #71b4ff;
+  --color-secondary: #bacbdf;
+  --color-tertiary: #8ba5c1;
+  --color-success: #6dd5a9;
+  --color-info: #7cd9ef;
+  --color-warning: #f4bd6c;
+  --color-danger: #ff8997;
+  --color-contrast: #f4f8fe;
+  --color-contrast-inverse: #101923;
+  --color-text-primary: #eaf2fd;
+  --color-text-contrast: #101923;
+  --color-text-secondary: #bacbe0;
+  --color-text-tertiary: #9db3ca;
+  --color-text-disabled: #93a8bd;
+  --color-component-background: #152338;
+  --color-component-background-secondary: #111e30;
+  --color-component-background-solid: #101c2e;
+  --color-border: #394f68;
+  --color-disabled-background: #223248;
+  --color-disabled-border: #394c61;
+  --surface-ground: #101a29;
+  --surface-elevated: #192941;
+  --surface-section: #142237;
+  --surface-card: #16253a;
+  --surface-overlay: #17273f;
+  --surface-border: #30465e;
+  --surface-hover: #233b55;
+}
+
+.light, .dark {
+  --scrollbar-size: .5rem;
+  --scrollbar-radius: .5rem;
+  --scrollbar-track: var(--surface-ground);
+  --scrollbar-track-dropdown: var(--surface-overlay);
+  --scrollbar-thumb: var(--color-border);
+  --scrollbar-thumb-hover: var(--color-text-tertiary);
+  --scrollbar-thumb-active: var(--color-text-secondary);
+}
+
+html { --i-ui-scale: 1; }
+body { margin: 0; min-width: 0; }
+.page-flow { display: grid; gap: 1.25rem; min-width: 0; }
+.row { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(25rem, 100%), 1fr)); gap: 1rem; }
+.topbar-status { display: flex; align-items: center; gap: .75rem; }
+.topbar-status app-activity i-message { max-width: 37rem; }
+.activity { font-size: .875rem; }
+.metric { display: block; font-weight: 650; font-size: 1.8rem; font-variant-numeric: tabular-nums; }
+.meta { color: var(--color-text-secondary); }
+.mono, code, pre { font-family: "Cascadia Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-section); padding: 1rem; border: 1px solid var(--surface-border); }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem 1rem; }
+dt { color: var(--color-text-secondary); }
+dd { margin: 0; overflow-wrap: anywhere; }
+.stack { display: grid; gap: .75rem; padding: .75rem 0; }
+.sidebar-content { padding: 1rem .75rem; }
+ i-card h2, i-card p { margin: .25rem 0 .65rem; }

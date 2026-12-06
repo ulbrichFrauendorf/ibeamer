@@ -1,0 +1,57 @@
+name: Windows diagnostics
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: src/Invensys.Bmw.Desktop/package-lock.json
+      - name: Run .NET tests
+        run: dotnet test Invensys.Bmw.slnx --filter "TestCategory!=PhysicalVehicle" --logger trx --results-directory out/test-results
+      - name: Restore desktop dependencies
+        working-directory: src/Invensys.Bmw.Desktop
+        run: npm ci
+      - name: Build desktop
+        working-directory: src/Invensys.Bmw.Desktop
+        run: npm run build
+      - name: Install Electron for Playwright
+        working-directory: src/Invensys.Bmw.Desktop
+        run: npx electron --version
+      - name: Run desktop tests
+        working-directory: src/Invensys.Bmw.Desktop
+        run: npm test
+      - name: Publish native applications
+        shell: pwsh
+        run: |
+          dotnet publish src/Invensys.Bmw.Host -c Release -r win-x64 --self-contained true -o out/host
+          dotnet publish tools/EcuSimulator -c Release -r win-x64 --self-contained true -o out/simulator
+      - name: Build NSIS installer
+        working-directory: src/Invensys.Bmw.Desktop
+        run: npx electron-builder --win nsis --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-diagnostics
+          path: |
+            src/Invensys.Bmw.Desktop/release/*.exe
+            src/Invensys.Bmw.Desktop/release/*.blockmap
+            src/Invensys.Bmw.Desktop/playwright-report
+            out/test-results

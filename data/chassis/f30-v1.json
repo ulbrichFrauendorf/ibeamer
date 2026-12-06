@@ -1,0 +1,9 @@
+{
+  "platformCode": "F30",
+  "version": "1",
+  "inventoryVerified": false,
+  "source": "https://github.com/HadiCherkaoui/klartext",
+  "targets": [
+    { "address": 16, "name": "ZGW", "description": "Central gateway" }
+  ]
+}

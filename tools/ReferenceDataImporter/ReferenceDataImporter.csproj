@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Invensys.Bmw.Coding/Invensys.Bmw.Coding.csproj" />
+    <ProjectReference Include="../../src/Invensys.Bmw.Infrastructure/Invensys.Bmw.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

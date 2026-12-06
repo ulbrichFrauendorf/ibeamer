@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Invensys.Bmw.Domain/Invensys.Bmw.Domain.csproj" />
+    <ProjectReference Include="../Invensys.Bmw.Contracts/Invensys.Bmw.Contracts.csproj" />
+    <ProjectReference Include="../Invensys.Bmw.Application/Invensys.Bmw.Application.csproj" />
+    <ProjectReference Include="../Invensys.Bmw.Protocol.Hsfz/Invensys.Bmw.Protocol.Hsfz.csproj" />
+    <ProjectReference Include="../Invensys.Bmw.Protocol.Uds/Invensys.Bmw.Protocol.Uds.csproj" />
+    <EmbeddedResource Include="../../data/chassis/f30-v1.json" LogicalName="f30-v1.json" />
+    <EmbeddedResource Include="../../data/fault-codes/simulator-v1.json" LogicalName="simulator-v1.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="NUnit.Analyzers" PrivateAssets="all" />
+    <ProjectReference Include="../../src/Invensys.Bmw.Diagnostics/Invensys.Bmw.Diagnostics.csproj" />
+    <ProjectReference Include="../../tools/EcuSimulator/EcuSimulator.csproj" />
+  </ItemGroup>
+</Project>

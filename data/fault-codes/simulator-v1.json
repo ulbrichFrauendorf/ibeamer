@@ -1,0 +1,9 @@
+{
+  "version": "simulator-1",
+  "source": "Invensys loopback simulator fault fixtures",
+  "entries": [
+    { "address": 160, "code": "AA1001", "description": "Simulated exterior lighting circuit fault" },
+    { "address": 160, "code": "AA1002", "description": "Simulated stored mirror module fault" },
+    { "address": 161, "code": "BB2001", "description": "Simulated intake plausibility fault" }
+  ]
+}

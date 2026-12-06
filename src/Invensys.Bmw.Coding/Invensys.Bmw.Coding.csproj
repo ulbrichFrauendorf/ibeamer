@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Invensys.Bmw.Domain/Invensys.Bmw.Domain.csproj" />
+    <ProjectReference Include="../Invensys.Bmw.Contracts/Invensys.Bmw.Contracts.csproj" />
+  </ItemGroup>
+</Project>

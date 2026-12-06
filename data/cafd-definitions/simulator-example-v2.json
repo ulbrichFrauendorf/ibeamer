@@ -1,0 +1,21 @@
+{
+  "cafd": "SIM-CAFD",
+  "version": "2.0",
+  "variant": "SIM-FEM",
+  "mode": "simulator",
+  "byteLength": 5,
+  "source": "Invensys loopback simulator version-mismatch scenario",
+  "parameters": [
+    {
+      "id": "SIM_WELCOME_LIGHT",
+      "name": "Welcome light",
+      "group": "Lighting / Exterior",
+      "description": "Synthetic simulator switch.",
+      "offset": 0,
+      "length": 1,
+      "encoding": "unsigned-be",
+      "mask": "01",
+      "values": { "0": "Disabled", "1": "Enabled" }
+    }
+  ]
+}
