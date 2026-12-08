@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/iBeamer.Domain/iBeamer.Domain.csproj" />
+    <Project Path="src/iBeamer.Contracts/iBeamer.Contracts.csproj" />
+    <Project Path="src/iBeamer.Application/iBeamer.Application.csproj" />
+    <Project Path="src/iBeamer.Protocol.Hsfz/iBeamer.Protocol.Hsfz.csproj" />
+    <Project Path="src/iBeamer.Protocol.Uds/iBeamer.Protocol.Uds.csproj" />
+    <Project Path="src/iBeamer.Diagnostics/iBeamer.Diagnostics.csproj" />
+    <Project Path="src/iBeamer.Coding/iBeamer.Coding.csproj" />
+    <Project Path="src/iBeamer.Infrastructure/iBeamer.Infrastructure.csproj" />
+    <Project Path="src/iBeamer.Host/iBeamer.Host.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/iBeamer.EcuSimulator/iBeamer.EcuSimulator.csproj" />
+    <Project Path="tools/iBeamer.ProtocolCaptureAnalyzer/iBeamer.ProtocolCaptureAnalyzer.csproj" />
+    <Project Path="tools/iBeamer.ReferenceDataImporter/iBeamer.ReferenceDataImporter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/iBeamer.Tests.Protocol/iBeamer.Tests.Protocol.csproj" />
+    <Project Path="tests/iBeamer.Tests.Diagnostics/iBeamer.Tests.Diagnostics.csproj" />
+    <Project Path="tests/iBeamer.Tests.Coding/iBeamer.Tests.Coding.csproj" />
+    <Project Path="tests/iBeamer.Tests.Application/iBeamer.Tests.Application.csproj" />
+    <Project Path="tests/iBeamer.Tests.Integration/iBeamer.Tests.Integration.csproj" />
+    <Project Path="tests/iBeamer.Tests.Functional/iBeamer.Tests.Functional.csproj" />
+    <Project Path="tests/iBeamer.Tests.VehicleIntegration/iBeamer.Tests.VehicleIntegration.csproj" />
+  </Folder>
+</Solution>

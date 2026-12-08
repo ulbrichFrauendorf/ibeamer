@@ -1,4 +1,4 @@
-# Invensys BMW Diagnostics code review and agent instructions
+# iBeamer code review and agent instructions
 
 This records the original review. See [implementation status](../../IMPLEMENTATION-STATUS.md#code-review-fixes) for the fixes and regression evidence.
 
@@ -16,7 +16,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 **Reproduced.** In the Faults scenario run diagnostics.readAll, preview a clear for synthetic address 160, then confirm it. History now contains four complete scans with ECU counts of 3, 1, 1 and 1 and fault totals of 3, 2, 2 and 0 in chronological order. History compares these totals even though the other ECU still has a fault. Cancelling a preview alone can introduce a false drop.
 
-**Fix** in src/Invensys.Bmw.Application/DiagnosticOperations.cs lines 51–64, 77, 100 and 148, and src/Invensys.Bmw.Desktop/src/app/features/history.ts lines 58–70. Persist scan purpose and requested scope separately from success within that scope. Distinguish full inventory reads, previews, pre-dispatch checks and post-clear reads in history and exports. Calculate changes only across comparable complete scans for the same vehicle, mode and target set. Mark ambiguous legacy scope as unknown.
+**Fix** in src/iBeamer.Application/DiagnosticOperations.cs lines 51–64, 77, 100 and 148, and src/iBeamer.Desktop/src/app/features/history.ts lines 58–70. Persist scan purpose and requested scope separately from success within that scope. Distinguish full inventory reads, previews, pre-dispatch checks and post-clear reads in history and exports. Calculate changes only across comparable complete scans for the same vehicle, mode and target set. Mark ambiguous legacy scope as unknown.
 
 **Acceptance** requires a cancelled preview to leave the full-scan trend unchanged. After clearing only the simulated FEM, the next full scan must show one remaining fault and a change of −2. A successful scoped read must still satisfy the clear precondition.
 
@@ -24,7 +24,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 **Reproduced.** The preview's beforeScanId differed from the audit's beforeScanId. After confirming, history.delete returned true for the preview snapshot. The second pre-dispatch scan survives, but the evidence underlying the approval is lost.
 
-**Fix** in DiagnosticOperations.cs lines 77–83 and 100–107, and src/Invensys.Bmw.Infrastructure/LocalStore.cs lines 96–107. Persist separate preview, recheck and post-clear references. Use transactional integrity or foreign keys to protect audit evidence across processes. Replace JSON substring matching. Reject confirmation if its preview was deleted before dispatch. Preserve the recheck and durably record dispatch intent before sending.
+**Fix** in DiagnosticOperations.cs lines 77–83 and 100–107, and src/iBeamer.Infrastructure/LocalStore.cs lines 96–107. Persist separate preview, recheck and post-clear references. Use transactional integrity or foreign keys to protect audit evidence across processes. Replace JSON substring matching. Reject confirmation if its preview was deleted before dispatch. Preserve the recheck and durably record dispatch intent before sending.
 
 **Acceptance** requires a test deleting the preview between preview and confirmation with zero clear requests sent. After success, rejection or interrupted dispatch, reopen the database and verify every referenced snapshot is retrievable and protected. Unrelated history must remain deletable.
 
@@ -40,7 +40,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 **Reproduced.** With an otherwise valid synthetic definition containing a one-byte hex parameter, omit offset. catalogue.validate returns an empty error array and catalogue.import stores offset 0. A missing location silently becomes a plausible setting at the start of the block.
 
-**Fix** in src/Invensys.Bmw.Contracts/Contracts.cs, src/Invensys.Bmw.Host/Operations.cs lines 143–155, tools/ReferenceDataImporter/Program.cs and src/Invensys.Bmw.Coding/CodingDecoder.cs lines 21–46. Share strict parsing across CLI and RPC. Require explicit presence of mandatory definition and parameter fields before defaults are applied. Reject duplicate or ambiguous fields. Preserve documented optional defaults.
+**Fix** in src/iBeamer.Contracts/Contracts.cs, src/iBeamer.Host/Operations.cs lines 143–155, tools/iBeamer.ReferenceDataImporter/Program.cs and src/iBeamer.Coding/CodingDecoder.cs lines 21–46. Share strict parsing across CLI and RPC. Require explicit presence of mandatory definition and parameter fields before defaults are applied. Reject duplicate or ambiguous fields. Preserve documented optional defaults.
 
 **Acceptance** requires missing, null, negative, duplicate and out-of-range offsets to fail validation and import without a database write. Explicit zero and a valid nonzero offset must decode the intended synthetic bytes through both entry points.
 
@@ -54,7 +54,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 ### 6. Preserve communication failures during ECU identification
 
-**Source review.** src/Invensys.Bmw.Diagnostics/VehicleDiagnostics.cs lines 169–201 converts every diagnostic exception during optional identification to null. A timeout closes the transport, yet the remaining reads continue and the ECU is returned as Available.
+**Source review.** src/iBeamer.Diagnostics/VehicleDiagnostics.cs lines 169–201 converts every diagnostic exception during optional identification to null. A timeout closes the transport, yet the remaining reads continue and the ECU is returned as Available.
 
 **Fix** by distinguishing an explicitly unsupported optional identifier from a timeout, connection loss, rejection or malformed reply. Stop using a failed transport, retain verified fields, expose the communication failure and refresh connection state. Keep cancellation observable.
 
@@ -64,7 +64,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 ### 7. Make JSON RPC output safe during cancellation
 
-**Source review.** src/Invensys.Bmw.Host/RpcServer.cs lines 13–29 writes JSON and its LF delimiter separately using the caller's cancellation token. Cancellation after the payload can concatenate the next response with the partial frame. Desktop/electron/processes.cjs lines 76–96 kills the host on malformed JSON.
+**Source review.** src/iBeamer.Host/RpcServer.cs lines 13–29 writes JSON and its LF delimiter separately using the caller's cancellation token. Cancellation after the payload can concatenate the next response with the partial frame. Desktop/electron/processes.cjs lines 76–96 kills the host on malformed JSON.
 
 **Fix** by preparing a bounded complete frame before acquiring the writer lock. Allow cancellation while waiting. Once writing begins, finish the frame under a transport lifetime independent of request cancellation. Terminate a broken stream cleanly.
 
@@ -72,7 +72,7 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 ### 8. Validate the requested fault record
 
-**Source review.** src/Invensys.Bmw.Protocol.Uds/UdsClient.cs lines 91–100 checks the subfunction and DTC but accepts a six-byte header or a response for another record. VehicleDiagnostics.cs lines 235–252 reports this as available.
+**Source review.** src/iBeamer.Protocol.Uds/UdsClient.cs lines 91–100 checks the subfunction and DTC but accepts a six-byte header or a response for another record. VehicleDiagnostics.cs lines 235–252 reports this as available.
 
 **Fix** by validating record presence and identity for each supported synthetic detail format. Represent an absent record explicitly. Reject mismatched or truncated records. Keep unverified live layouts disabled.
 
@@ -98,8 +98,8 @@ Use only isolated temporary databases and synthetic loopback traffic. Keep physi
 
 Run the following from the repository root after restoring dependencies.
 
-    dotnet test Invensys.Bmw.slnx --filter "TestCategory!=PhysicalVehicle"
-    npm --prefix src/Invensys.Bmw.Desktop run build
-    npm --prefix src/Invensys.Bmw.Desktop test
+    dotnet test iBeamer.slnx --filter "TestCategory!=PhysicalVehicle"
+    npm --prefix src/iBeamer.Desktop run build
+    npm --prefix src/iBeamer.Desktop test
 
 Repeat Playwright on a freshly packaged Windows build. Report each finding by number, changed files, regression test, observed result and remaining limitation. Record simulator evidence separately from physical validation. Leave the hardware opt-in unset.

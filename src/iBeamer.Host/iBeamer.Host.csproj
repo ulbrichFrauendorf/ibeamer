@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="iBeamer.Tests.Functional" />
+    <ProjectReference Include="../iBeamer.Application/iBeamer.Application.csproj" />
+    <ProjectReference Include="../iBeamer.Contracts/iBeamer.Contracts.csproj" />
+    <ProjectReference Include="../iBeamer.Diagnostics/iBeamer.Diagnostics.csproj" />
+    <ProjectReference Include="../iBeamer.Infrastructure/iBeamer.Infrastructure.csproj" />
+    <ProjectReference Include="../iBeamer.Coding/iBeamer.Coding.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+  </ItemGroup>
+</Project>

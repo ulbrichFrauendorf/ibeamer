@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="../Invensys.Bmw.Application/Invensys.Bmw.Application.csproj" />
-    <ProjectReference Include="../Invensys.Bmw.Contracts/Invensys.Bmw.Contracts.csproj" />
-    <ProjectReference Include="../Invensys.Bmw.Domain/Invensys.Bmw.Domain.csproj" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
-  </ItemGroup>
-</Project>

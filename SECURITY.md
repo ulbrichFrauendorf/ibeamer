@@ -4,7 +4,7 @@ Electron main owns the host process and privileged export dialogs. Renderer requ
 
 The renderer loads from the bundled `invensys-bmw://desktop/` origin. Electron serves assets only from the renderer distribution and denies browser permissions, window creation and external document navigation. Disk exports use an application-owned save dialog. [Electron protocol API](https://www.electronjs.org/docs/latest/api/protocol).
 
-IPC transports UTF-8 JSON-RPC 2.0 with one JSON value per LF-terminated line and a 1 MiB frame limit. stdout is reserved for frames. Handshake protocol version is 2. Host input EOF terminates the process. The renderer has no generic UDS, shell or filesystem operation.
+IPC transports UTF-8 JSON-RPC 2.0 with one JSON value per LF-terminated line and a 1 MiB frame limit. stdout is reserved for frames. Handshake protocol version is 3. Host input EOF terminates the process. The renderer has no generic UDS, shell or filesystem operation.
 
 Requests use unique string IDs and object parameters. `$/cancelRequest` takes an `id`. Notifications include `connection.changed`, `diagnostics.progress` and `diagnostics.completed`. The host serializes application operations and separately processes incoming cancellation. Electron signals backend failure, lets the user restart the host, and closes child stdin on shutdown.
 

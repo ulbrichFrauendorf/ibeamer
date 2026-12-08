@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
-$desktop = Join-Path (Split-Path -Parent $PSScriptRoot) 'src/Invensys.Bmw.Desktop/public'
+$desktop = Join-Path (Split-Path -Parent $PSScriptRoot) 'src/iBeamer.Desktop/public'
 $bitmap = [System.Drawing.Bitmap]::new(256, 256)
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias

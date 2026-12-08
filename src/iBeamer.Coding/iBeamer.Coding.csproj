@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../iBeamer.Domain/iBeamer.Domain.csproj" />
+    <ProjectReference Include="../iBeamer.Contracts/iBeamer.Contracts.csproj" />
+  </ItemGroup>
+</Project>

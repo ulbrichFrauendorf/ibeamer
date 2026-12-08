@@ -13,6 +13,9 @@ The public references below were reachable during research. They informed protoc
 | [BIT-Tuning](https://github.com/krisna24/BIT-Tuning) | MIT | Advertised F-series coding and diagnostics. Hardware results and offsets remain unverified here. |
 | [Dauxdu BMW coding guide](https://github.com/Dauxdu/bmw-coding) | MIT | Operator guidance for ENET, ISTA and E-Sys. |
 | [Electron](https://www.electronjs.org/docs/latest/tutorial/security) | MIT | Desktop security requirements. |
+| [Boostline](https://github.com/clucraft/Boostline) | MIT | Public reference for the DME address and standard OBD channel range over ENET. |
+| [SAE J1979-2](https://saemobilus.sae.org/standards/j1979-2_202104-e-e-diagnostic-test-modes-obdonuds) | SAE standard | OBD-on-UDS transport and data mapping reference. |
+| [BMW SI B12 04 17](https://static.nhtsa.gov/odi/tsbs/2017/MC-10146572-9999.pdf) | BMW service bulletin | Confirms a transmission temperature signal on certain automatic F30 variants. |
 
 Microsoft EF Core and DI are MIT. SQLite is public domain. NUnit framework and adapter are MIT. The SDK/package lock and installer dependency notices must be checked on the release build. No external mediator is required.
 

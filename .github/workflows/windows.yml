@@ -23,35 +23,35 @@ jobs:
         with:
           node-version: 26
           cache: npm
-          cache-dependency-path: src/Invensys.Bmw.Desktop/package-lock.json
+          cache-dependency-path: src/iBeamer.Desktop/package-lock.json
       - name: Run .NET tests
-        run: dotnet test Invensys.Bmw.slnx --filter "TestCategory!=PhysicalVehicle" --logger trx --results-directory out/test-results
+        run: dotnet test iBeamer.slnx --filter "TestCategory!=PhysicalVehicle" --logger trx --results-directory out/test-results
       - name: Restore desktop dependencies
-        working-directory: src/Invensys.Bmw.Desktop
+        working-directory: src/iBeamer.Desktop
         run: npm ci
       - name: Build desktop
-        working-directory: src/Invensys.Bmw.Desktop
+        working-directory: src/iBeamer.Desktop
         run: npm run build
       - name: Install Electron for Playwright
-        working-directory: src/Invensys.Bmw.Desktop
+        working-directory: src/iBeamer.Desktop
         run: npx electron --version
       - name: Run desktop tests
-        working-directory: src/Invensys.Bmw.Desktop
+        working-directory: src/iBeamer.Desktop
         run: npm test
       - name: Publish native applications
         shell: pwsh
         run: |
-          dotnet publish src/Invensys.Bmw.Host -c Release -r win-x64 --self-contained true -o out/host
-          dotnet publish tools/EcuSimulator -c Release -r win-x64 --self-contained true -o out/simulator
+          dotnet publish src/iBeamer.Host -c Release -r win-x64 --self-contained true -o out/ibeamer/host
+          dotnet publish tools/iBeamer.EcuSimulator -c Release -r win-x64 --self-contained true -o out/ibeamer/simulator
       - name: Build NSIS installer
-        working-directory: src/Invensys.Bmw.Desktop
+        working-directory: src/iBeamer.Desktop
         run: npx electron-builder --win nsis --x64 --publish never
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: windows-diagnostics
           path: |
-            src/Invensys.Bmw.Desktop/release/*.exe
-            src/Invensys.Bmw.Desktop/release/*.blockmap
-            src/Invensys.Bmw.Desktop/playwright-report
+            src/iBeamer.Desktop/release/*.exe
+            src/iBeamer.Desktop/release/*.blockmap
+            src/iBeamer.Desktop/playwright-report
             out/test-results

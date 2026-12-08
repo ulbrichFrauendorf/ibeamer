@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/iBeamer.Protocol.Hsfz/iBeamer.Protocol.Hsfz.csproj" />
+  </ItemGroup>
+</Project>

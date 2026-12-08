@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/iBeamer.Coding/iBeamer.Coding.csproj" />
+    <ProjectReference Include="../../src/iBeamer.Infrastructure/iBeamer.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

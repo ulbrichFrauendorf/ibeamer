@@ -6,7 +6,7 @@
 - SQLite lives under per-user local application data. Fault-clear audits use foreign keys to retain the confirmation, recheck and final verification scans. Final verification and the corresponding audit update commit together.
 - Scan purpose, requested ECU addresses and completeness within scope are distinct. History trends use complete full-vehicle scans with matching vehicle, mode and ECU scope. Legacy scans with ambiguous scope are kept as scope unknown. History and catalogue navigation use stable cursors.
 - Electron main owns backend processes. Angular receives a narrow, typed bridge. The renderer gets structured errors and does not open vehicle sockets.
-- The initial workspace is empty. The solution and desktop workspace live directly in this directory under the Invensys.Bmw name.
+- The solution, assemblies, tools and desktop package use the iBeamer name. The Electron application ID, renderer origin and backend data path stay compatible with the earlier build. If an older Electron profile exists and the new profile has not been created, the desktop reuses it.
 
 ## Open decisions
 

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="iBeamer.Tests.Diagnostics" />
+    <ProjectReference Include="../iBeamer.Domain/iBeamer.Domain.csproj" />
+    <ProjectReference Include="../iBeamer.Contracts/iBeamer.Contracts.csproj" />
+    <ProjectReference Include="../iBeamer.Application/iBeamer.Application.csproj" />
+    <ProjectReference Include="../iBeamer.Protocol.Hsfz/iBeamer.Protocol.Hsfz.csproj" />
+    <ProjectReference Include="../iBeamer.Protocol.Uds/iBeamer.Protocol.Uds.csproj" />
+    <EmbeddedResource Include="../../data/chassis/f30-v1.json" LogicalName="f30-v1.json" />
+    <EmbeddedResource Include="../../data/fault-codes/simulator-v1.json" LogicalName="simulator-v1.json" />
+  </ItemGroup>
+</Project>

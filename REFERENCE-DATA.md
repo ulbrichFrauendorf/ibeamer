@@ -9,7 +9,7 @@ Coding comparison reports raw byte changes whenever both raw snapshots are valid
 The [synthetic v2 definition](data/cafd-definitions/simulator-example-v2.json) can be used with the simulator version-mismatch scenario. Validate it without changing local state:
 
 ```powershell
-dotnet run --project tools/ReferenceDataImporter -- data/cafd-definitions/simulator-example-v2.json
+dotnet run --project tools/iBeamer.ReferenceDataImporter -- data/cafd-definitions/simulator-example-v2.json
 ```
 
 To import through the tool, add `--import <data-directory>`. The versioned [simulator fault catalogue](data/fault-codes/simulator-v1.json) provides fixture descriptions only.
